@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Wheel Gen System Opus</title>
+<style>body{margin:0;background:#1a1a1a;color:#eee;font-family:system-ui;overflow:hidden}canvas{display:block}#ui{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.6);padding:8px 12px;border-radius:8px}button{background:#2a2a2a;color:#fff;border:1px solid #444;padding:6px 12px;border-radius:4px;cursor:pointer}</style></head>
+<body><div id="ui"><button id="regen">Regenerate</button></div><canvas id="c"></canvas>
+<script>
+const c=document.getElementById('c'),ctx=c.getContext('2d');
+function resize(){c.width=innerWidth;c.height=innerHeight;draw()}window.onresize=resize;
+function draw(){
+  ctx.fillStyle='#1a1a1a';ctx.fillRect(0,0,c.width,c.height);
+  const cx=c.width/2,cy=c.height/2,r=Math.min(c.width,c.height)*0.3;
+  // tire
+  ctx.fillStyle='#1a1a1a';
+  ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='#333';ctx.lineWidth=8;ctx.stroke();
+  // rim
+  ctx.fillStyle='#4a4a4a';
+  ctx.beginPath();ctx.arc(cx,cy,r*0.7,0,Math.PI*2);ctx.fill();
+  // spokes
+  const spokes=Math.floor(Math.random()*6)+5;
+  ctx.strokeStyle='#6a6a6a';ctx.lineWidth=4;
+  for(let i=0;i<spokes;i++){
+    const a=(i/spokes)*Math.PI*2;
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.lineTo(cx+Math.cos(a)*r*0.65,cy+Math.sin(a)*r*0.65);
+    ctx.stroke();
+  }
+  // hub
+  ctx.fillStyle='#2a2a2a';
+  ctx.beginPath();ctx.arc(cx,cy,r*0.15,0,Math.PI*2);ctx.fill();
+}
+document.getElementById('regen').onclick=draw;c.onclick=draw;resize();
+</script></body></html>
